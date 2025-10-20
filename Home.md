@@ -16,22 +16,23 @@
 
 
 
-# 2. Object models
+# 2. Data Model Separation
 
-<img width="1009" height="290" alt="image" src="https://github.com/user-attachments/assets/7b2d0f62-ea8b-48b1-89ea-748107d7734a" />
+<img width="1002" height="273" alt="image" src="https://github.com/user-attachments/assets/a2185654-f9d0-462b-99d4-18ee34acc6b0" />
 
-* Each project has their own data object model. They must be independence.
-* * WebAPI has entity models that works with database.
-* * WebApp has view models that binds to UI.
+Core Principle: Decoupled Data Models
+The solution utilizes a layered architecture where each component maintains distinct data models, ensuring independence and separation of concerns. All projects must remain fully decoupled regarding their internal data structures.
 
-* WebAPI & WebAPP communicate by DataContract models in the middle.
+| Projects| Model Type | Responsibility |
+| :--- | :--- | :--- |
+| UCHealthWebAPI | Entity Models | Define the schema for database interaction (CRUD operations). | Database Integration. These models represent the exact structure of the data as stored in the persistent layer.
+| UCHealthModel| Data Contract (DTO) | Facilitate communication and data transfer between the WebAPI and WebApp. |Inter-Layer Communication. These models are the public-facing contract and prevent internal API changes from breaking the WebApp
+| UCHealthWebApp | View Models | Structure data specifically for display and interaction within the User Interface (UI). |UI Binding. These models handle UI state, validation, and presentation logic.
 
 ## 2.1 Use AutoMapper to convert data between models.
 1. Nuget package: **AutoMapper**
-2. Declare in Program.cs for application that uses Dependency Injection
-`builder.Services.AddAutoMapper(cfg => { }, typeof(PatientProfile));`
 
-3. Implement the PatientProfile
+2. Implement the PatientProfile
 
 ```csharp
 
@@ -71,7 +72,7 @@ public class PatientProfile : Profile
 
 ```
  
-4. Do mapping/converting data
+3. Do mapping/converting data
 
 ```csharp
 
@@ -110,7 +111,9 @@ public class PatientProfile : Profile
     }
 
 ```
+4. Declare in Program.cs for application that uses Dependency Injection
+`builder.Services.AddAutoMapper(cfg => { }, typeof(PatientProfile));`
 
-# 3. Smoke tests
+# 3. Unit tests
 # 4. Deployment notes
 
